@@ -25,6 +25,7 @@ app.use(
     store: new PgSession({
       conString: process.env.DATABASE_URL,
       createTableIfMissing: true,
+      pruneSessionInterval: 86400, // seconds; once a day, so the database can sleep
     }),
     secret: process.env.SESSION_SECRET || "skillshots-secret-key-2024",
     resave: false,
